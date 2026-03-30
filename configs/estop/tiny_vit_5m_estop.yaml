@@ -1,0 +1,41 @@
+MODEL:
+  NAME: TinyViT-5M-estop
+  TYPE: tiny_vit
+  NUM_CLASSES: 2
+  DROP_PATH_RATE: 0.2
+  DROP_RATE: 0.1
+  LABEL_SMOOTHING: 0.0
+  EGO_FEATURE_DIM: 10
+
+  TINY_VIT:
+    DEPTHS: [2, 2, 6, 2]
+    NUM_HEADS: [2, 4, 5, 10]
+    WINDOW_SIZES: [7, 7, 14, 7]
+    EMBED_DIMS: [64, 128, 160, 320]
+
+DATA:
+  DATASET: custom
+  IMG_SIZE: 224
+  BATCH_SIZE: 64
+  NUM_WORKERS: 4
+  INTERPOLATION: bicubic
+
+# Effective LR = BASE_LR * batch_size / 512 = 8e-4 * 64/512 = 1e-4
+TRAIN:
+  EPOCHS: 100
+  WARMUP_EPOCHS: 10
+  BASE_LR: 8e-4
+  WARMUP_LR: 8e-6
+  MIN_LR: 8e-7
+  WEIGHT_DECAY: 0.05
+  CLIP_GRAD: 5.0
+
+AUG:
+  COLOR_JITTER: 0.4
+  AUTO_AUGMENT: rand-m9-mstd0.5-inc1
+  REPROB: 0.25
+  REMODE: pixel
+  RECOUNT: 1
+  MIXUP: 0.0
+  CUTMIX: 0.0
+  MIXUP_PROB: 0.0
